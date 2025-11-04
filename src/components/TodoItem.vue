@@ -1,20 +1,26 @@
 <template>
   <li class="todo-item">
-    <input type="checkbox" :checked="todo.completed" @change="$emit('toggle', todo.id)" />
+    <input 
+      type="checkbox" 
+      :checked="todo.completed" 
+      @change="$emit('toggle', todo.id)" 
+    />
     <span :class="{ completed: todo.completed }">{{ todo.title }}</span>
     <button @click="$emit('delete', todo.id)">Delete</button>
   </li>
 </template>
 
 <script lang="ts">
-import { defineComponent, PropType } from 'vue';
+import { defineComponent } from 'vue';
+import type { PropType } from 'vue';
 import type { Todo } from '../types/todo';
 
 export default defineComponent({
+  name: 'TodoItem',
   props: {
     todo: {
       type: Object as PropType<Todo>,
-      required: true
+      required: true,
     }
   }
 });
